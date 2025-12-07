@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Clientes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Clientes</h2>
+    <a href="{{ url_for('cliente_bp.create') }}" class="btn btn-primary">Nuevo Cliente</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Email</th>
+            <th>Teléfono</th>
+            <th>País</th>
+            <th>Tipo Documento</th>
+            <th>Número Documento</th>
+            <th>Fecha Registro</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for cliente in clientes %}
+        <tr>
+            <td>{{ cliente.nombre_completo }}</td>
+            <td>{{ cliente.email }}</td>
+            <td>{{ cliente.telefono or '-' }}</td>
+            <td>{{ cliente.pais or '-' }}</td>
+            <td>{{ cliente.tipo_documento }}</td>
+            <td>{{ cliente.numero_documento }}</td>
+            <td>{{ cliente.fecha_registro or '-' }}</td>
+            <td>
+                <a href="{{ url_for('cliente_bp.edit', cliente_id=cliente.cliente_id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('cliente_bp.delete', cliente_id=cliente.cliente_id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que desea eliminar este registro?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Cliente{% endblock %}
+
+{% block content %}
+<h2>Registrar Nuevo Cliente</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre Completo</label>
+        <input type="text" name="nombre_completo" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Email</label>
+        <input type="email" name="email" class="form-control" required>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Teléfono</label>
+        <input type="text" name="telefono" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Dirección</label>
+        <input type="text" name="direccion" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">País</label>
+        <select name="pais" class="form-select" required>
+            {% for pais in paises %}
+            <option value="{{ pais }}">{{ pais }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Tipo de Documento</label>
+            <select name="tipo_documento" class="form-select" required>
+                {% for tipo in tipos_documento %}
+                <option value="{{ tipo }}">{{ tipo }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Número de Documento</label>
+            <input type="text" name="numero_documento" class="form-control" required>
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Registro</label>
+        <input type="date" name="fecha_registro" class="form-control">
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('cliente_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
+

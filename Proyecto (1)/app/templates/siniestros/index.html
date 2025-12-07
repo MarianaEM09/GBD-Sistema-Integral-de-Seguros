@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Siniestros{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Siniestros</h2>
+    <a href="{{ url_for('siniestro_bp.create') }}" class="btn btn-primary">Nuevo Siniestro</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Póliza</th>
+            <th>Fecha Reporte</th>
+            <th>Tipo</th>
+            <th>Monto Estimado</th>
+            <th>Estado</th>
+            <th>Descripción</th>
+            <th>Agente</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for siniestro in siniestros %}
+        <tr>
+            <td>{{ siniestro.poliza_id }}</td>
+            <td>{{ siniestro.fecha_reporte or '-' }}</td>
+            <td>{{ siniestro.tipo_siniestro or '-' }}</td>
+            <td>{{ siniestro.monto_estimado or '-' }}</td>
+            <td>{{ siniestro.estado_siniestro or '-' }}</td>
+            <td>{{ siniestro.descripcion or '-' }}</td>
+            <td>{{ siniestro.agente_id or '-' }}</td>
+            <td>
+                <a href="{{ url_for('siniestro_bp.edit', siniestro_id=siniestro.siniestro_id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('siniestro_bp.delete', siniestro_id=siniestro.siniestro_id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que desea eliminar este siniestro?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

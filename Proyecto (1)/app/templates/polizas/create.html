@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Póliza{% endblock %}
+
+{% block content %}
+<h2>Registrar Nueva Póliza</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Cliente</label>
+        <select name="cliente_id" class="form-select" required>
+            <option value="">Seleccione un cliente</option>
+            {% for cliente in clientes %}
+            <option value="{{ cliente.cliente_id }}">
+                {{ cliente.nombre_completo }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo de Póliza</label>
+        <select name="tipo_poliza" class="form-select" required>
+            {% for tipo in tipos_poliza %}
+            <option value="{{ tipo }}">{{ tipo }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Cobertura</label>
+        <input type="text" name="cobertura" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Prima Anual</label>
+        <input type="number" step="0.01" name="prima_anual" class="form-control">
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha Inicio</label>
+            <input type="date" name="fecha_inicio" class="form-control">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha Fin</label>
+            <input type="date" name="fecha_fin" class="form-control">
+        </div>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado</label>
+        <select name="estado_poliza" class="form-select">
+            <option value="Activa">Activa</option>
+            <option value="Suspendida">Suspendida</option>
+            <option value="Cancelada">Cancelada</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Región</label>
+        <select name="region" class="form-select" required>
+            {% for region in regiones %}
+            <option value="{{ region }}">{{ region }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('poliza_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
+

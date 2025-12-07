@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Agentes{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Agentes</h2>
+    <a href="{{ url_for('agente_bp.create') }}" class="btn btn-primary">Nuevo Agente</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Usuario</th>
+            <th>Región</th>
+            <th>Puesto</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for agente in agentes %}
+        <tr>
+            <td>{{ agente.nombre_completo }}</td>
+            <td>{{ agente.usuario }}</td>
+            <td>{{ agente.region }}</td>
+            <td>{{ agente.puesto }}</td>
+            <td>{{ agente.estado }}</td>
+            <td>
+                <a href="{{ url_for('agente_bp.edit', agente_id=agente.agente_id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('agente_bp.delete', agente_id=agente.agente_id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que desea eliminar este registro?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

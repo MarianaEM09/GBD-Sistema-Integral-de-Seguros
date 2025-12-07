@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Auditorías{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Auditorías</h2>
+    <a href="{{ url_for('auditoria_bp.create') }}" class="btn btn-primary">Nueva Auditoría</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Tabla Afectada</th>
+            <th>Acción</th>
+            <th>Usuario</th>
+            <th>Fecha Cambio</th>
+            <th>Detalles</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for auditoria in auditorias %}
+        <tr>
+            <td>{{ auditoria.tabla_afectada or '-' }}</td>
+            <td>{{ auditoria.accion or '-' }}</td>
+            <td>{{ auditoria.usuario or '-' }}</td>
+            <td>{{ auditoria.fecha_cambio or '-' }}</td>
+            <td>{{ auditoria.detalles_cambio or '-' }}</td>
+            <td>
+                <a href="{{ url_for('auditoria_bp.edit', auditoria_id=auditoria.auditoria_id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('auditoria_bp.delete', auditoria_id=auditoria.auditoria_id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que desea eliminar esta auditoría?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

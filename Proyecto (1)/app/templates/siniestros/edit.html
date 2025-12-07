@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Siniestro{% endblock %}
+
+{% block content %}
+<h2>Editar Siniestro</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Póliza</label>
+        <select name="poliza_id" class="form-select" required>
+            {% for poliza in polizas %}
+            <option value="{{ poliza.poliza_id }}"
+                {% if poliza.poliza_id == siniestro.poliza_id %}selected{% endif %}>
+                {{ poliza.poliza_id }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Reporte</label>
+        <input type="date" name="fecha_reporte" class="form-control" 
+               value="{{ siniestro.fecha_reporte|default('', true) }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo de Siniestro</label>
+        <input type="text" name="tipo_siniestro" class="form-control" 
+               value="{{ siniestro.tipo_siniestro or '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Monto Estimado</label>
+        <input type="number" step="0.01" name="monto_estimado" class="form-control" 
+               value="{{ siniestro.monto_estimado or '' }}">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado del Siniestro</label>
+        <select name="estado_siniestro" class="form-select">
+            <option value="En revisión" {% if siniestro.estado_siniestro == 'En revisión' %}selected{% endif %}>En revisión</option>
+            <option value="Aprobado" {% if siniestro.estado_siniestro == 'Aprobado' %}selected{% endif %}>Aprobado</option>
+            <option value="Rechazado" {% if siniestro.estado_siniestro == 'Rechazado' %}selected{% endif %}>Rechazado</option>
+            <option value="Pagado" {% if siniestro.estado_siniestro == 'Pagado' %}selected{% endif %}>Pagado</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" rows="3">{{ siniestro.descripcion or '' }}</textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Agente</label>
+        <select name="agente_id" class="form-select" required>
+            {% for agente in agentes %}
+            <option value="{{ agente.agente_id }}"
+                {% if agente.agente_id == siniestro.agente_id %}selected{% endif %}>
+                {{ agente.agente_id }}
+            </option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('siniestro_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
+

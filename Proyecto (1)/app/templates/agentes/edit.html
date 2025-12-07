@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Agente{% endblock %}
+
+{% block content %}
+<h2>Editar Agente</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Nombre Completo</label>
+        <input type="text" name="nombre_completo" class="form-control" value="{{ agente.nombre_completo }}" required>
+    </div>
+    <div class="mb-3">
+        <label class="form-label">Usuario</label>
+        <input type="text" name="usuario" class="form-control" value="{{ agente.usuario }}" required>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Región</label>
+            <select name="region" class="form-select" required>
+                {% for region in regiones %}
+                <option value="{{ region }}" {% if agente.region == region %}selected{% endif %}>{{ region }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Puesto</label>
+            <select name="puesto" class="form-select" required>
+                {% for puesto in puestos %}
+                <option value="{{ puesto }}" {% if agente.puesto == puesto %}selected{% endif %}>{{ puesto }}</option>
+                {% endfor %}
+            </select>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Fecha Ingreso</label>
+            <input type="date" name="fecha_ingreso" class="form-control" value="{{ agente.fecha_ingreso|default('', true) }}">
+        </div>
+        <div class="col-md-6 mb-3">
+            <label class="form-label">Estado</label>
+            <select name="estado" class="form-select">
+                <option value="Activo" {% if agente.estado == 'Activo' %}selected{% endif %}>Activo</option>
+                <option value="Inactivo" {% if agente.estado == 'Inactivo' %}selected{% endif %}>Inactivo</option>
+            </select>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Actualizar</button>
+    <a href="{{ url_for('agente_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}
+

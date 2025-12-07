@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+
+{% block title %}Inicio - Sistema de Gestión{% endblock %}
+
+{% block content %}
+<div class="row mt-4">
+    <div class="col-12 text-center mb-5">
+        {% if current_user.is_authenticated %}
+            <h1 class="display-4">Bienvenido, {{ current_user.nombre_completo }}</h1>
+            <p class="lead text-muted">Selecciona un módulo para comenzar a trabajar.</p>
+        {% else %}
+            <h1 class="display-4">Bienvenido al Sistema</h1>
+            <p class="lead">Por favor, inicia sesión para acceder a los módulos.</p>
+            <a href="{{ url_for('auth_bp.login') }}" class="btn btn-primary btn-lg mt-3">Iniciar Sesión</a>
+        {% endif %}
+    </div>
+</div>
+
+{% if current_user.is_authenticated %}
+<div class="row g-4">
+    <!-- Módulo Agentes -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm border-primary">
+            <div class="card-body text-center">
+                <h5 class="card-title text-primary">Agentes</h5>
+                <p class="card-text">Gestión de personal y agentes de seguros.</p>
+                <a href="{{ url_for('agente_bp.index') }}" class="btn btn-outline-primary w-100">Ir a Agentes</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo Clientes (Ejemplo) -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Clientes</h5>
+                <p class="card-text">Administración de cartera de clientes.</p>
+                <!-- Asegúrate de que esta ruta exista, si no, usa '#' -->
+                <a href="#" class="btn btn-outline-secondary w-100">Ir a Clientes</a> 
+            </div>
+        </div>
+    </div>
+
+    <!-- Módulo Pólizas (Ejemplo) -->
+    <div class="col-md-4">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body text-center">
+                <h5 class="card-title">Pólizas</h5>
+                <p class="card-text">Control y emisión de pólizas.</p>
+                <a href="#" class="btn btn-outline-secondary w-100">Ir a Pólizas</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Puedes agregar más tarjetas aquí para Siniestros, Pagos, etc. -->
+</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}Auditoría de Fallos{% endblock %}
+
+{% block content %}
+<h2>Errores registrados</h2>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Procedimiento</th>
+            <th>Error Número</th>
+            <th>Error Mensaje</th>
+            <th>Fecha</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fallo in fallos %}
+        <tr>
+            <td>{{ fallo.id }}</td>
+            <td>{{ fallo.procedimiento }}</td>
+            <td>{{ fallo.error_numero }}</td>
+            <td>{{ fallo.error_mensaje }}</td>
+            <td>{{ fallo.fecha_error }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

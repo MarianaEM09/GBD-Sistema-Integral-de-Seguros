@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Crear Siniestro{% endblock %}
+
+{% block content %}
+<h2>Registrar Nuevo Siniestro</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label class="form-label">Póliza</label>
+        <select name="poliza_id" class="form-select" required>
+            {% for poliza in polizas %}
+            <option value="{{ poliza.poliza_id }}">{{ poliza.poliza_id }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Fecha de Reporte</label>
+        <input type="date" name="fecha_reporte" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Tipo de Siniestro</label>
+        <input type="text" name="tipo_siniestro" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Monto Estimado</label>
+        <input type="number" step="0.01" name="monto_estimado" class="form-control">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Estado del Siniestro</label>
+        <select name="estado_siniestro" class="form-select">
+            <option value="En revisión">En revisión</option>
+            <option value="Aprobado">Aprobado</option>
+            <option value="Rechazado">Rechazado</option>
+            <option value="Pagado">Pagado</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Descripción</label>
+        <textarea name="descripcion" class="form-control" rows="3"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Agente</label>
+        <select name="agente_id" class="form-select">
+            {% for agente in agentes %}
+            <option value="{{ agente.agente_id }}">{{ agente.agente_id }}</option>
+            {% endfor %}
+        </select>
+    </div>
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a href="{{ url_for('siniestro_bp.index') }}" class="btn btn-secondary">Cancelar</a>
+</form>
+{% endblock %}

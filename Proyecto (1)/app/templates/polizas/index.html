@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block title %}Lista de Pólizas{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Pólizas</h2>
+    <a href="{{ url_for('poliza_bp.create') }}" class="btn btn-primary">Nueva Póliza</a>
+</div>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Cliente ID</th>
+            <th>Nombre del cliente</th>
+            <th>Tipo</th>
+            <th>Cobertura</th>
+            <th>Prima Anual</th>
+            <th>Fecha Inicio</th>
+            <th>Fecha Fin</th>
+            <th>Estado</th>
+            <th>Región</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for poliza in polizas %}
+        <tr>
+            <td>{{ poliza.cliente_id }}</td>
+            <td>{{ poliza.cliente.nombre_completo if poliza.cliente else 'N/A' }}</td>
+            <td>{{ poliza.tipo_poliza }}</td>
+            <td>{{ poliza.cobertura or '-' }}</td>
+            <td>{{ poliza.prima_anual or '-' }}</td>
+            <td>{{ poliza.fecha_inicio or '-' }}</td>
+            <td>{{ poliza.fecha_fin or '-' }}</td>
+            <td>{{ poliza.estado_poliza or '-' }}</td>
+            <td>{{ poliza.region or '-' }}</td>
+            <td>
+                <a href="{{ url_for('poliza_bp.edit', poliza_id=poliza.poliza_id) }}" class="btn btn-sm btn-warning">Editar</a>
+                <form action="{{ url_for('poliza_bp.delete', poliza_id=poliza.poliza_id) }}" method="POST" class="d-inline" onsubmit="return confirm('¿Seguro que desea eliminar esta póliza?');">
+                    <button type="submit" class="btn btn-sm btn-danger">Eliminar</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+
+
+
+
